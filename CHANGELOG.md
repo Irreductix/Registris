@@ -1,5 +1,26 @@
 # Journal des versions
 
+## 0.5.2
+
+Version de sécurité : seules les dépendances changent, le code de Registris
+est celui de la 0.5.1.
+
+- body-parser 2.4.0 : déni de service par des octets ajoutés après un corps
+  de requête compressé (GHSA-27r3-jxmh-p828).
+- multer 2.5.0 : déni de service par un filtre de fichier encore en attente
+  après la fin de la requête (GHSA-q7qp-rjg7-q26m). multer reçoit les pièces
+  jointes aux habilitations.
+- nodemailer 10.6.1 : plusieurs défauts de lecture des adresses, qui pouvaient
+  faire partir un message vers un destinataire que l'en-tête ne nomme pas
+  (GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w, GHSA-85x2-q946-cp5h,
+  GHSA-g73g-hqqh-jr95), et un déni de service avant authentification SMTP
+  (GHSA-4ffr-jq9g-5ffx).
+- qs 6.17.1 : déni de service dans `qs.stringify` (GHSA-6pq8-jhm2-2vcw).
+- Reste signalé, de gravité modérée : minimatch, amené par archiver
+  (GHSA-g3hv-75wg-m249). Registris crée ses archives fichier par fichier et
+  n'appelle jamais la recherche par motif qui utilise minimatch ; la
+  correction demande une version d'archiver qui n'existe pas encore.
+
 ## 0.5.1
 
 - Sécurité : proxy-addr 2.0.8, qui corrige l'avis GHSA-jqcg-44mw-7w3h
